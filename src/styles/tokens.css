@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light;
+
+  --font-sans: Inter, 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+
+  --color-bg: #f6f8ff;
+  --color-bg-warm: #fff9f0;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f1f5ff;
+  --color-surface-blue: #e8f1ff;
+  --color-text: #17223b;
+  --color-text-soft: #3f4c68;
+  --color-muted: #6b7890;
+  --color-border: #e2e9f5;
+  --color-border-strong: #cbd7eb;
+
+  --color-primary: #3f7df6;
+  --color-primary-strong: #2f66d8;
+  --color-primary-soft: #e8f1ff;
+  --color-primary-ink: #214b9a;
+  --color-accent: #ffcf8a;
+  --color-success: #187c5b;
+  --color-success-soft: #e4f7ef;
+  --color-warning: #9a6110;
+  --color-warning-soft: #fff4df;
+  --color-danger: #c33d50;
+  --color-danger-soft: #fff0f2;
+  --color-heart: #ef5a7a;
+
+  --gradient-brand: linear-gradient(135deg, #4d8cff 0%, #2f6ee8 100%);
+  --gradient-hero: linear-gradient(150deg, #edf4ff 0%, #dbeaff 100%);
+  --gradient-card-blue: linear-gradient(155deg, #eff5ff 0%, #dbe9ff 100%);
+  --gradient-card-sand: linear-gradient(155deg, #fff7e9 0%, #fae8cd 100%);
+  --gradient-card-sun: linear-gradient(155deg, #fffbe8 0%, #ffe9b8 100%);
+  --gradient-card-pastel: linear-gradient(155deg, #fff1f7 0%, #f0e8ff 100%);
+
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 2px 8px rgba(39, 69, 128, 0.05);
+  --shadow-sm: 0 8px 24px rgba(39, 69, 128, 0.08);
+  --shadow-md: 0 16px 42px rgba(39, 69, 128, 0.11);
+  --shadow-float: 0 24px 60px rgba(30, 70, 150, 0.16);
+
+  --container: 1180px;
+  --container-narrow: 980px;
+  --header-height: 76px;
+  --mobile-nav-height: 72px;
+
+  --transition-fast: 150ms ease;
+  --transition-base: 220ms ease;
+  --transition-slow: 320ms ease;
+}
