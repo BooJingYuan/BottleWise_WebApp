@@ -34,6 +34,9 @@ describe('Home page and navigation', () => {
 
     // Featured catalogue: all four illustrative products.
     expect(cardTitles(container)).toEqual(featuredOrder);
+    expect(
+      screen.getByText(/Demo product information for academic project purposes/),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Illustrative starter data/)).toBeInTheDocument();
 
     // Links to every major page.
@@ -430,12 +433,12 @@ describe('Compare page', () => {
     expect(within(heatRow).getAllByRole('cell')[0]).toHaveTextContent('8/10');
     expect(within(heatRow).getAllByRole('cell')[1]).toHaveTextContent('7/10');
 
-    // Durability: pastel has no data and must be labelled "Not provided".
+    // Durability: pastel has no data and must be labelled "Not specified".
     const durabilityRow = within(table).getByRole('rowheader', { name: 'Durability' }).closest('tr');
     if (!durabilityRow) throw new Error('Durability row missing');
     const durabilityCells = within(durabilityRow).getAllByRole('cell');
     expect(durabilityCells[0]).toHaveTextContent('8/10');
-    expect(durabilityCells[1]).toHaveTextContent('Not provided');
+    expect(durabilityCells[1]).toHaveTextContent('Not specified');
 
     // Usage suitability row lists the strongest usage estimates.
     const usageRow = within(table).getByRole('rowheader', { name: 'Usage suitability' }).closest('tr');
