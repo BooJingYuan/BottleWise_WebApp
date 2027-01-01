@@ -9,7 +9,7 @@
 | 单元与组件测试 | `npm.cmd run test:run` | **5 个测试文件，68 / 68 通过**（约 12–13 秒） |
 | 代码检查 | `npm.cmd run lint`（oxlint） | 通过，退出码 0，无错误/警告输出 |
 | 类型检查 | `npm.cmd run typecheck`（`tsc -b`） | 通过，退出码 0 |
-| 生产构建 | `npm.cmd run build`（`tsc -b && vite build`） | 通过；2299 个模块；`index-*.js` 372.71 kB（gzip 109.65 kB）；`index-*.css` 57.67 kB（gzip 10.83 kB）；耗时约 0.9–1.3 秒 |
+| 生产构建 | `npm.cmd run build`（`tsc -b && vite build`） | 通过；`index-D1j-Kr0g.js` 372.73 kB（gzip 109.69 kB）；`index-a_hZ4a4m.css` 57.67 kB（gzip 10.83 kB） |
 | 浏览器回归 | headless Edge + CDP（临时脚本，不在仓库内） | **353 项通过 / 0 项失败**；控制台错误 0、未捕获异常 0、意外原生弹窗 0 |
 
 ## 2. 自动化测试明细（Vitest + React Testing Library + jsdom）
@@ -30,8 +30,8 @@
 - 权重严格为 30% / 25% / 35% / 10%，总和 100%；`formatScore` 固定 1 位小数。
 - `isPriceInBudgetBand` 边界：19.99 / 20 / 30 / 50 / 50.01（RM30 同属 `20-30` 与 `30-50`；RM50 不属于 `above-50`）。
 - 11 组 `it.each` 答案组合断言第一名（见 [RECOMMENDATION_LOGIC.md](./RECOMMENDATION_LOGIC.md) §7）。
-- 30-50 / travel / outdoor / capacity+cold → `tyeso-750` **98.3**，分项 `[30, 25, 33.3, 10]`，四项均为 `match`；备选顺序 `tyeso-sport`（87.5）、`tyeso-600`、`tyeso-pastel`，分差 10.8；全部产品按分数降序且 `rank` 连续。
-- 仅改变设计偏好：classic → `tyeso-600` 86.3；travel → `tyeso-750` 89.8；摘要与理由同步变化，设计分项分别为 10.0 与 raw 1.0。
+- 30-50 / modern / outdoor / capacity+cold → `tyeso-750` **98.3**，分项 `[30, 25, 33.3, 10]`，四项均为 `match`；备选顺序 `tyeso-sport`（87.5）、`tyeso-600`、`tyeso-pastel`，分差 10.8；全部产品按分数降序且 `rank` 连续。
+- 仅改变设计偏好：classic → `tyeso-600` 86.3；modern → `tyeso-750` 89.8；摘要与理由同步变化，设计分项分别为 10.0 与 raw 1.0。
 - 仅改变优先因素（固定 30-50 / classic / sports+outdoor）：durability+leak → `tyeso-sport` **91.1**；durability+capacity → `tyeso-750` **91.8**；`matchedPriorities` 按得分降序（capacity 10 在 durability 9 之前）。
 - 答案变化时 `reasons` 标题、预算摘要、`matchedUsage`、`summary` 均随之变化。
 - 预算：under-20 → `tyeso-600`，预算分项 `partial`、加权 18.8、`caveat` 匹配 “No starter bottle is under RM20…”；above-50 → `partial`、raw 0.75、加权 22.5、`caveat` 匹配 “No starter bottle is priced above RM50…”，总分低于 100。
@@ -68,11 +68,11 @@
 
 ### 2.5 其余页面（19 个）
 
-- **Home**：精确主标题 “Sip smarter, stay hydrated.”、`Start AI Recommendation` 与 `Explore Products` CTA、特色产品、页面链接。
+- **Home**：精确主标题 “Sip smarter, stay hydrated.”、`Start AI Recommendation` 与 `Explore Products` CTA、特色产品、页面链接，以及 “Demo product information for academic project purposes.” 提示。
 - **导航与 404**：6 项桌面与移动导航、激活态；未知路由显示 404 页面。
 - **Explore**：按品牌/名称搜索与空状态；类别 + 设计 + 预算 + 价格区间组合筛选；按价格升/降序；按保存答案的匹配分排序；清除筛选恢复全部；卡片匹配徽标；收藏切换；对比上限 3 个。
 - **Product Details**：2 张图库缩略图切换；规格、优缺点、验证状态；收藏/对比添加与移除及反馈链接；`Not provided — …` 缺失 durability；返回 Explore；未知 id 空状态。
-- **Compare**：空状态 → 快速添加 1 款 → “One more bottle needed” → 选择第 2 款 → 11 行对比表、价格、容量、热/冷、durability 缺失 “Not provided”、用途适配；第 3 款后选择框禁用；移除回到 1 款；清空确认（拒绝/接受）；重挂载持久化与 `Your match` 徽标。
+- **Compare**：空状态 → 快速添加 1 款 → “One more bottle needed” → 选择第 2 款 → 11 行对比表、价格、容量、热/冷、durability 缺失 “Not specified”、用途适配；第 3 款后选择框禁用；移除回到 1 款；清空确认（拒绝/接受）；重挂载持久化与 `Your match` 徽标。
 - **Favorites**：空状态链接；已保存卡片；单个移除；清空确认（拒绝/接受）与状态反馈。
 - **Profile**：访客模式；保存/trim 显示名称并重挂载恢复；空状态；已保存推荐摘要、答案、收藏与对比概览。
 - **Settings**：偏好开关应用到 `<html>` 且重挂载持久化；数据集说明；应用信息；列出 6 个存储键；重置问卷（确认，保留收藏/对比）；分别清空收藏与对比（确认）；全部重置先拒绝后确认，清空 BottleWise 数据并保留无关键 `other.website`。
@@ -93,10 +93,10 @@
 ### 3.2 端到端流程（390×844 为主，另含 768×1024 与 1440×900 检查）
 
 1. **问卷**：逐步触发必填校验 → 完成 Q1–Q4 → Q2 与 Q4 刷新续答并保持步骤/选中 → 提交进入结果。
-2. **结果**：问卷填写的 `RM30–RM50 / Large-capacity travel format / Outdoor activities + Daily use / Capacity + Cold retention` 进入结果页后显示 `TYESO 750 ml Insulated Bottle` **95.8**（两项使用场景 outdoor 10 + daily 8 取平均 9/10 → 22.5 pts），分项 30.0 / 22.5 / 33.3 / 10.0；Part 1 收藏/对比反馈；Part 2 环形分数标签与 4 项分项；Part 3 备选 85.0 / 75.6 / 69.8 按分数与分差（−10.8 / −20.2 / −26.0）排序、备选收藏/对比、返回顶部；标签切换。
+2. **结果**：问卷填写的 `RM30–RM50 / Modern / Outdoor activities + Daily use / Capacity + Cold retention` 进入结果页后显示 `TYESO 750 ml Insulated Bottle` **95.8**（两项使用场景 outdoor 10 + daily 8 取平均 9/10 → 22.5 pts），分项 30.0 / 22.5 / 33.3 / 10.0；Part 1 收藏/对比反馈；Part 2 环形分数标签与 4 项分项；Part 3 备选 85.0 / 75.6 / 69.8 按分数与分差（−10.8 / −20.2 / −26.0）排序、备选收藏/对比、返回顶部；标签切换。
 3. **Explore**：匹配分排序（4 个徽标降序）、搜索 “Pastel”、`Above RM50` 空状态、`Clear all filters` 恢复全部、进入详情。
 4. **Product Details**：`tyeso-600` 图库切换（第 2 张图 alt）、验证状态 3 项 illustrative、12 项规格行、对比 + 收藏切换、移除收藏；`tyeso-pastel` durability 显示 `Not provided — …`；未知产品空状态。
-5. **Compare**：加入 3 款 → 11 行表格、`Your match` 徽标、选择框禁用、表格容器内部横向滚动且页面不溢出（手机/平板/桌面）；移除 600 剩 2/3；添加 pastel → durability 单元格 `Not provided`；清空确认拒绝/接受；单款提示与再添加；刷新后持久化。
+5. **Compare**：加入 3 款 → 11 行表格、`Your match` 徽标、选择框禁用、表格容器内部横向滚动且页面不溢出（手机/平板/桌面）；移除 600 剩 2/3；添加 pastel → durability 单元格 `Not specified`；清空确认拒绝/接受；单款提示与再添加；刷新后持久化。
 6. **Favorites**：2 张卡片 → 清空确认拒绝/接受 → 空状态。
 7. **Profile**：访客模式、已保存推荐摘要、答案摘要、收藏空状态与 2 项对比概览、`Open comparison (2/3)`；显示名称保存与重载恢复。
 8. **Settings**：6 个存储键、偏好开关与重载持久化、空列表按钮禁用、列表摘要（Favorites (0) / Comparison list (2/3)）、`Clear comparison` 确认拒绝/接受与反馈、`Reset all` 先拒绝后确认；重置后 6 个 BottleWise 键清除、偏好属性移除、无关键 `other.website` 保留。
@@ -111,6 +111,9 @@
 | Compare 添加下拉框在 390px 下被长 `<option>` 文本撑出面板并造成页面横向溢出 | `.select-field` / `select` 设置 `min-width: 0; max-width: 100%; width: 100%; text-overflow: ellipsis`；满 3 款提示缩短为 “Three selected — remove one first”；回归脚本新增下拉框位于面板内的断言 |
 | 平板（768px）底部导航被拉满整行宽度，视觉上过于分散 | `base.css` 在 640–1023px 将 `.mobile-nav` 居中并限制宽度为 `min(560px, 100% - 32px)` |
 | 回归脚本自身最初有 5 处错误预期（非应用缺陷）：两项使用场景应取平均（95.8 而非 98.3）、sport+durability+leak 为 98.3（leak 为 9/10）、Profile 对比概览在清空收藏后仍保留 2 项对比、移除按钮使用完整产品名、Part 3 标签文本 | 修正临时脚本并重新运行至 353/353 通过 |
+| 最终交付核对发现 Q2 设计选项文字/第 4 项与要求不完全一致（原 classic/pastel/sport/travel 描述） | 统一为 `TYESO Classic / Sport / Pastel / Modern`（内部值 classic/sport/pastel/modern），同步更新产品设计族分数、存储校验、测试与文档；推荐分数逻辑保持等价 |
+| 最终交付核对发现 Compare 缺失值文字为 `Not provided`，未使用要求的 `Not specified` | Compare 页两种缺失值渲染与说明文字统一改为 `Not specified`；Product Details 保留原 `Not provided — …` 说明 |
+| 界面未出现要求的演示声明原文 | `PRODUCT_DATA_NOTICE` 开头加入 “Demo product information for academic project purposes.”，首页、探索、详情、对比、结果、资料与设置等页面统一展示 |
 
 ### 3.4 截图存证（临时目录，未纳入仓库）
 

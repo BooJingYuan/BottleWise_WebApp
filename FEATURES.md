@@ -24,7 +24,7 @@
 - 「Everything in BottleWise」快捷入口：Explore、Compare、Favorites、Profile、Settings（另含问卷入口）。
 - 「Featured products」：4 款产品卡片（可收藏、进入详情）。
 - 「From quick answers to a clearer shortlist」三步流程说明 + 底部 CTA。
-- 示例数据提示条（`PRODUCT_DATA_NOTICE`）。
+- 示例数据提示条（`PRODUCT_DATA_NOTICE`，以 “Demo product information for academic project purposes.” 开头）。
 
 ## 2. Questionnaire (`/recommendation`)
 

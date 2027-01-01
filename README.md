@@ -50,7 +50,7 @@ npm.cmd run test:run    # vitest run（68 个测试）
 
 ## 核心功能
 
-- **问卷**：Q1 预算（单选：Under RM20、RM20–RM30、RM30–RM50、Above RM50）、Q2 设计（单选，4 个带 TYESO 图片的选项卡）、Q3 使用场景（多选 5 项）、Q4 优先因素（多选 7 项）。整卡可点击、选中态清晰、必填校验、上一步/下一步、进度条、单选项方向键/Home/End 支持、刷新与重新打开后续答，重置需确认。
+- **问卷**：Q1 预算（单选：Under RM20、RM20–RM30、RM30–RM50、Above RM50）、Q2 设计（单选：TYESO Classic、Sport、Pastel、Modern，4 个带 TYESO 图片的选项卡）、Q3 使用场景（多选 5 项：Daily use、Sports、Keeping drinks hot or cold、University or office、Outdoor activities）、Q4 优先因素（多选 7 项：Heat retention、Cold retention、Leak-proof design、Capacity、Material quality、Durability、Appearance and design）。整卡可点击、选中态清晰、必填校验、上一步/下一步、进度条、单选项方向键/Home/End 支持、刷新与重新打开后续答，重置需确认。
 - **推荐引擎**：纯规则、无外部 AI API。权重：预算 30%、使用场景 25%、优先因素 35%、设计 10%，得分 0–100（保留 1 位小数）。输出分数拆解、理由、优势、劣势/权衡、缺失信息提示、备选排名。详见 [RECOMMENDATION_LOGIC.md](./RECOMMENDATION_LOGIC.md)。
 - **LocalStorage 持久化**：集中式版本化服务，读取时严格校验并在数据损坏时安全回退；存储不可用时自动降级为内存状态。仅清除 `bottlewise.` 前缀的键，不影响同域其他数据。
 - **错误处理**：React Error Boundary、404 页面、空状态、表单内联错误、操作反馈（`role="status"`）、破坏性操作确认。
@@ -67,7 +67,7 @@ npm.cmd run test:run    # vitest run（68 个测试）
 | `tyeso-sport` | TYESO Sport Lid Insulated Bottle | sport / sport | Around RM32 | 750 ml | 运动盖与提环、运动场景 |
 | `tyeso-pastel` | TYESO Pastel Insulated Bottle | lifestyle / pastel | Around RM34 | 600 ml | 柔和配色；**durability 数据缺失（null）** |
 
-- 界面与数据中均标注 “illustrative / unverified”，所有性能分数为 0–10 的示例估计；`null` 表示未提供，不会被当作满分。
+- 界面中展示统一提示 “Demo product information for academic project purposes.”，并标注 “illustrative / unverified”；所有性能分数为 0–10 的示例估计；`null` 表示未提供，不会被当作满分。
 - 目录中没有 RM20 以下或 RM50 以上的产品，因此这两个预算档位会得到部分预算匹配与提示说明。
 - 商品图片复用自现有 `tyeso_assets`，仅复制到 `src/assets/products/`，未修改原始素材。
 - 推荐结果是演示性的规则匹配，不构成购买保证。上线前请用核实后的真实数据替换 `src/data/products.ts`。
