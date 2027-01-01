@@ -18,10 +18,10 @@ export const BUDGET_LABELS: Record<BudgetBand, string> = {
 };
 
 export const DESIGN_LABELS: Record<DesignPreference, string> = {
-  classic: 'TYESO classic insulated silhouette',
-  pastel: 'Pastel lifestyle finish',
-  sport: 'Sporty active colourway',
-  travel: 'Large-capacity travel format',
+  classic: 'TYESO Classic',
+  sport: 'Sport',
+  pastel: 'Pastel',
+  modern: 'Modern',
 };
 
 export const USAGE_LABELS: Record<Usage, string> = {
@@ -51,9 +51,9 @@ export const BUDGET_ORDER: BudgetBand[] = [
 
 export const DESIGN_ORDER: DesignPreference[] = [
   'classic',
-  'pastel',
   'sport',
-  'travel',
+  'pastel',
+  'modern',
 ];
 
 export const USAGE_ORDER: Usage[] = [
@@ -70,8 +70,8 @@ export const PRIORITY_ORDER: Priority[] = [
   'leak',
   'capacity',
   'material',
-  'appearance',
   'durability',
+  'appearance',
 ];
 
 export const questions: QuestionDefinition[] = [
@@ -119,6 +119,13 @@ export const questions: QuestionDefinition[] = [
         imageAlt: 'Light blue TYESO classic bottle with a flip lid',
       },
       {
+        value: 'sport',
+        label: DESIGN_LABELS.sport,
+        description: 'Bright active colourway with sport-lid character.',
+        image: sunshineImage,
+        imageAlt: 'Yellow and peach TYESO bottle with a bright yellow sport lid',
+      },
+      {
         value: 'pastel',
         label: DESIGN_LABELS.pastel,
         description: 'Softer colour and a more style-led look.',
@@ -126,18 +133,11 @@ export const questions: QuestionDefinition[] = [
         imageAlt: 'Pastel pink TYESO bottle',
       },
       {
-        value: 'sport',
-        label: DESIGN_LABELS.sport,
-        description: 'Bright active colourway with sport-lid character.',
-        image: sunshineImage,
-        imageAlt: 'Yellow and peach TYESO bottle with a sport lid',
-      },
-      {
-        value: 'travel',
-        label: DESIGN_LABELS.travel,
-        description: 'Taller bottle format for longer days out.',
+        value: 'modern',
+        label: DESIGN_LABELS.modern,
+        description: 'Tall, contemporary travel format for longer days out.',
         image: blueImage,
-        imageAlt: 'Tall blue TYESO travel bottle',
+        imageAlt: 'Tall blue TYESO bottle in a modern travel format',
       },
     ],
   },
@@ -208,14 +208,14 @@ export const questions: QuestionDefinition[] = [
         description: 'Bottle material and build',
       },
       {
-        value: 'appearance',
-        label: PRIORITY_LABELS.appearance,
-        description: 'Look and finish of the bottle',
-      },
-      {
         value: 'durability',
         label: PRIORITY_LABELS.durability,
         description: 'Long-lasting daily use',
+      },
+      {
+        value: 'appearance',
+        label: PRIORITY_LABELS.appearance,
+        description: 'Look and finish of the bottle',
       },
     ],
   },

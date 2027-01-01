@@ -112,9 +112,9 @@ export const products: Product[] = [
     },
     designScores: {
       classic: 10,
-      pastel: 5,
       sport: 4,
-      travel: 4,
+      pastel: 5,
+      modern: 4,
     },
     pros: [
       'Balanced 600 ml everyday size (illustrative)',
@@ -138,7 +138,7 @@ export const products: Product[] = [
     description:
       'A larger-capacity TYESO option for longer days, commutes and trips where one bottle needs to keep going longer between refills.',
     category: 'travel',
-    designCategory: 'travel',
+    designCategory: 'modern',
     priceValue: 35,
     priceLabel: 'Around RM35',
     budgetBand: '30-50',
@@ -203,9 +203,9 @@ export const products: Product[] = [
     },
     designScores: {
       classic: 6,
-      pastel: 3,
       sport: 7,
-      travel: 10,
+      pastel: 3,
+      modern: 10,
     },
     pros: [
       'Largest illustrative capacity in the starter catalogue',
@@ -295,9 +295,9 @@ export const products: Product[] = [
     },
     designScores: {
       classic: 4,
-      pastel: 5,
       sport: 10,
-      travel: 7,
+      pastel: 5,
+      modern: 7,
     },
     pros: [
       'Top illustrative fit for sports and gym sessions',
@@ -388,9 +388,9 @@ export const products: Product[] = [
     },
     designScores: {
       classic: 6,
-      pastel: 10,
       sport: 3,
-      travel: 3,
+      pastel: 10,
+      modern: 3,
     },
     pros: [
       'Most distinctive style-led finish in the starter catalogue',

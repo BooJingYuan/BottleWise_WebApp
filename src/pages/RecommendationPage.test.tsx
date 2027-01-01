@@ -4,17 +4,12 @@ import { STORAGE_KEYS } from '../services/storage';
 import { matchingName, renderApp } from '../test/utils';
 
 const budgetLabels = ['Under RM20', 'RM20–RM30', 'RM30–RM50', 'Above RM50'];
-const designLabels = [
-  'TYESO classic insulated silhouette',
-  'Pastel lifestyle finish',
-  'Sporty active colourway',
-  'Large-capacity travel format',
-];
+const designLabels = ['TYESO Classic', 'Sport', 'Pastel', 'Modern'];
 const designImageAlts = [
   'Light blue TYESO classic bottle with a flip lid',
+  'Yellow and peach TYESO bottle with a bright yellow sport lid',
   'Pastel pink TYESO bottle',
-  'Yellow and peach TYESO bottle with a sport lid',
-  'Tall blue TYESO travel bottle',
+  'Tall blue TYESO bottle in a modern travel format',
 ];
 const usageLabels = [
   'Daily use',
@@ -29,8 +24,8 @@ const priorityLabels = [
   'Leak-proof design',
   'Capacity',
   'Material quality',
-  'Appearance and design',
   'Durability',
+  'Appearance and design',
 ];
 
 describe('RecommendationPage questionnaire', () => {
@@ -94,7 +89,7 @@ describe('RecommendationPage questionnaire', () => {
     }
 
     await user.click(
-      screen.getByRole('radio', { name: matchingName('TYESO classic insulated silhouette') }),
+      screen.getByRole('radio', { name: matchingName('TYESO Classic') }),
     );
     await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(
@@ -104,7 +99,7 @@ describe('RecommendationPage questionnaire', () => {
     // Going back keeps earlier answers so they stay editable.
     await user.click(screen.getByRole('button', { name: 'Previous' }));
     expect(
-      screen.getByRole('radio', { name: matchingName('TYESO classic insulated silhouette') }),
+      screen.getByRole('radio', { name: matchingName('TYESO Classic') }),
     ).toHaveAttribute('aria-checked', 'true');
     await user.click(screen.getByRole('button', { name: 'Previous' }));
     expect(
@@ -112,7 +107,7 @@ describe('RecommendationPage questionnaire', () => {
     ).toHaveAttribute('aria-checked', 'true');
     await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(
-      screen.getByRole('radio', { name: matchingName('TYESO classic insulated silhouette') }),
+      screen.getByRole('radio', { name: matchingName('TYESO Classic') }),
     ).toHaveAttribute('aria-checked', 'true');
   });
 
@@ -122,7 +117,7 @@ describe('RecommendationPage questionnaire', () => {
     await user.click(screen.getByRole('radio', { name: matchingName('Under RM20') }));
     await user.click(screen.getByRole('button', { name: 'Next' }));
     await user.click(
-      screen.getByRole('radio', { name: matchingName('Pastel lifestyle finish') }),
+      screen.getByRole('radio', { name: matchingName('Pastel') }),
     );
     await user.click(screen.getByRole('button', { name: 'Next' }));
 
@@ -227,7 +222,7 @@ describe('RecommendationPage questionnaire', () => {
     );
     await first.user.click(screen.getByRole('button', { name: 'Next' }));
     await first.user.click(
-      screen.getByRole('radio', { name: matchingName('Large-capacity travel format') }),
+      screen.getByRole('radio', { name: matchingName('Modern') }),
     );
     await first.user.click(screen.getByRole('button', { name: 'Next' }));
     await first.user.click(
@@ -241,7 +236,7 @@ describe('RecommendationPage questionnaire', () => {
     expect(window.localStorage.getItem(STORAGE_KEYS.questionnaireStep)).toBe('3');
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEYS.answers) ?? '{}')).toEqual({
       budget: '30-50',
-      design: 'travel',
+      design: 'modern',
       usage: ['outdoor'],
       priorities: [],
     });
@@ -255,7 +250,7 @@ describe('RecommendationPage questionnaire', () => {
     expect(screen.getAllByText('Question 4 of 4').length).toBeGreaterThan(0);
     const summary = screen.getByRole('complementary');
     expect(summary).toHaveTextContent('RM30–RM50');
-    expect(summary).toHaveTextContent('Large-capacity travel format');
+    expect(summary).toHaveTextContent('Modern');
     expect(summary).toHaveTextContent('Outdoor activities');
     expect(
       screen.getByText(/Progress and answers save automatically/),

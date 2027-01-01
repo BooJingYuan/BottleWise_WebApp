@@ -4,7 +4,7 @@ export type BudgetBand = 'under-20' | '20-30' | '30-50' | 'above-50';
  * Bottle design families used by the questionnaire and product dataset.
  * Each product records how well it represents every design family (0–10).
  */
-export type DesignPreference = 'classic' | 'pastel' | 'sport' | 'travel';
+export type DesignPreference = 'classic' | 'sport' | 'pastel' | 'modern';
 
 export type Usage =
   | 'daily'

@@ -147,7 +147,7 @@ describe('Explore page', () => {
     expect(cardTitles(container)).toEqual(['TYESO 750 ml Insulated Bottle']);
     expect(screen.getByRole('status')).toHaveTextContent('Showing 1 of 4 bottles · 1 active filter');
 
-    await user.click(screen.getByRole('button', { name: 'Large-capacity travel format' }));
+    await user.click(screen.getByRole('button', { name: 'Modern' }));
     expect(cardTitles(container)).toEqual(['TYESO 750 ml Insulated Bottle']);
     expect(screen.getByRole('status')).toHaveTextContent('Showing 1 of 4 bottles · 2 active filters');
 
@@ -621,7 +621,7 @@ describe('Profile page (explicit guest mode)', () => {
 
     // Saved answers summary.
     expect(screen.getByText('RM30–RM50')).toBeInTheDocument();
-    expect(screen.getByText('Large-capacity travel format')).toBeInTheDocument();
+    expect(screen.getByText('Modern')).toBeInTheDocument();
     expect(screen.getByText('Outdoor activities')).toBeInTheDocument();
     expect(screen.getByText('Capacity · Cold retention')).toBeInTheDocument();
 

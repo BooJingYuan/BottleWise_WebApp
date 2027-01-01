@@ -22,7 +22,7 @@ export function renderApp(initialRoute = '/') {
 /** Answers that make the 750 ml travel bottle the top pick (score 98.3). */
 export const travelAnswers: QuestionnaireAnswers = {
   budget: '30-50',
-  design: 'travel',
+  design: 'modern',
   usage: ['outdoor'],
   priorities: ['capacity', 'cold'],
 };

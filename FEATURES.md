@@ -30,9 +30,9 @@
 
 - **4 个问题**：
   1. **Q1 预算**（单选）：`Under RM20`、`RM20–RM30`、`RM30–RM50`、`Above RM50`。
-  2. **Q2 设计**（单选）：4 个带 TYESO 图片的选项卡（classic / pastel / sport / travel），可访问名称包含图片 alt 与标签。
+  2. **Q2 设计**（单选）：4 个带 TYESO 图片的选项卡（TYESO Classic / Sport / Pastel / Modern，对应值 classic / sport / pastel / modern），可访问名称包含图片 alt 与标签。
   3. **Q3 使用场景**（多选 5 项）：Daily use、Sports、Keeping drinks hot or cold、University or office、Outdoor activities。
-  4. **Q4 优先因素**（多选 7 项）：Heat retention、Cold retention、Leak-proof design、Capacity、Material quality、Appearance and design、Durability。
+  4. **Q4 优先因素**（多选 7 项）：Heat retention、Cold retention、Leak-proof design、Capacity、Material quality、Durability、Appearance and design。
 - **交互**：整张选项卡可点击；单选为 radio 语义（`role="radio"` + `aria-checked`），多选为复选语义；选中态清晰（边框、底色、勾选图标）；可返回上一步修改答案。
 - **步骤导航**：进度条与 “Question X of 4”；第 1 步按钮为 `Back to Home`，之后为 `Previous`；前 3 步为 `Next`，最后一步为 `Get My Recommendation`。
 - **必填校验**：未选择时阻止前进，显示内联错误（`role="alert"`）；多选至少 1 项。
@@ -53,7 +53,7 @@
 ## 4. Explore (`/explore`)
 
 - 搜索框：按产品名称或品牌实时搜索（如 “Pastel”、“TYESO”），带清除按钮。
-- 筛选：类别（Everyday / Travel / Sport / Lifestyle）、设计族（classic / pastel / sport / travel）、预算档位、价格区间（最低价 / 最高价数字输入），可与搜索组合。
+- 筛选：类别（Everyday / Travel / Sport / Lifestyle）、设计族（TYESO Classic / Sport / Pastel / Modern）、预算档位、价格区间（最低价 / 最高价数字输入），可与搜索组合。
 - 排序：Featured（默认）、Price: low to high、Price: high to low、Match score（依据已保存问卷答案；没有完整答案时回退为 Featured 并在下拉中同步显示）。
 - 结果计数 “X of 4 bottles”、已激活筛选数量、`Clear all filters` 一键清空。
 - 产品卡片（`ProductCard`）：图片、品牌、名称、示例价格、容量/类别标签、简评、获取详情链接、收藏切换、加入/移除对比；对比已满 3 个时显示提示（`Compare list is full (3 max). Remove one first.`）。
@@ -78,7 +78,7 @@
 - **0 款**：空状态 + 快速添加卡片网格（`.quick-add-card`）+ 前往 Explore。
 - **1 款**：展示已选 1 款 + 提示 “One more bottle needed”，可从下拉选择第 2 款或使用快速添加卡片。
 - **≥2 款**：对比表格（11 行）：Price、Capacity、Material、Heat retention、Cold retention、Leak-proof design、Durability、Usage suitability、Insulation、Lid、Design family；同时列出示意价格、验证/缺失说明。
-- 缺失值：明确显示 `Not provided` 徽标（如 pastel 的 Durability），不伪装成满分。
+- 缺失值：明确显示 `Not specified` 徽标（如 pastel 的 Durability），不伪装成满分。
 - 已保存问卷答案时，在对应产品列显示 `Your match` 徽标。
 - 控制区：已选 chips（`Remove <full name> from comparison`）、添加下拉（3 款已满时禁用并提示 “Three selected — remove one first”）、`Clear all` 带确认。
 - 持久化：对比列表保存在 `bottlewise.compare.v1`，刷新后恢复。

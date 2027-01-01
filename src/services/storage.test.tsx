@@ -160,7 +160,7 @@ describe('AppDataProvider persistence (refresh simulation)', () => {
     act(() => {
       first.result.current.updateAnswers({
         budget: '30-50',
-        design: 'travel',
+        design: 'modern',
         usage: ['outdoor'],
         priorities: ['capacity', 'cold'],
       });
@@ -195,7 +195,7 @@ describe('AppDataProvider persistence (refresh simulation)', () => {
     const second = renderAppData();
     expect(second.result.current.answers).toEqual({
       budget: '30-50',
-      design: 'travel',
+      design: 'modern',
       usage: ['outdoor'],
       priorities: ['capacity', 'cold'],
     });

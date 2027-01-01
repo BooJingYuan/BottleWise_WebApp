@@ -136,9 +136,9 @@ describe('Result page: three connected sections', () => {
     expect(designCard).toHaveTextContent('10.0 pts');
     expect(designCard).toHaveTextContent('10.0/10 raw estimate');
     expect(designCard).toHaveTextContent(
-      'Preferred design: Large-capacity travel format.',
+      'Preferred design: Modern.',
     );
-    expect(designCard).toHaveTextContent('Product design family: Large-capacity travel format.');
+    expect(designCard).toHaveTextContent('Product design family: Modern.');
 
     // Advantages, disadvantages and specifications.
     expect(within(panel).getByRole('heading', { level: 2, name: 'Advantages' })).toBeInTheDocument();
@@ -381,7 +381,7 @@ describe('Result page: three connected sections', () => {
     expect(designCard).toHaveTextContent('5.0/10 raw estimate');
     expect(designCard).toHaveTextContent('Partial match');
     expect(designCard).toHaveTextContent(
-      'TYESO 600 ml rates 5/10 against your preferred pastel lifestyle finish (illustrative design fit).',
+      'TYESO 600 ml rates 5/10 against your preferred pastel (illustrative design fit).',
     );
   });
 

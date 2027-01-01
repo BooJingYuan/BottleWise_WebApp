@@ -95,7 +95,7 @@ src/
 
 ### 1. 类型层 (`src/types/`)
 
-- `product.ts`：`BudgetBand`（`under-20 | 20-30 | 30-50 | above-50`）、`DesignPreference`（`classic | pastel | sport | travel`）、`Usage`（`daily | sports | temperature | work | outdoor`）、`Priority`（`heat | cold | leak | capacity | material | appearance | durability`）、`ProductCategory`、`ProductVerification` 与 `Product`（含 `priceValue`、`priceLabel`、`budgetBand`、`gallery`、`specs`、`priorities`、`usageScores`、`designScores`、`pros`、`cons`、`verification`）。所有性能字段允许 `null`。
+- `product.ts`：`BudgetBand`（`under-20 | 20-30 | 30-50 | above-50`）、`DesignPreference`（`classic | sport | pastel | modern`）、`Usage`（`daily | sports | temperature | work | outdoor`）、`Priority`（`heat | cold | leak | capacity | material | appearance | durability`）、`ProductCategory`、`ProductVerification` 与 `Product`（含 `priceValue`、`priceLabel`、`budgetBand`、`gallery`、`specs`、`priorities`、`usageScores`、`designScores`、`pros`、`cons`、`verification`）。所有性能字段允许 `null`。
 - `questionnaire.ts`：`QuestionDefinition`（`single` / `multi`）与 `QuestionnaireAnswers`（`budget: BudgetBand | null`、`design: DesignPreference | null`、`usage: Usage[]`、`priorities: Priority[]`）。
 - `recommendation.ts`：`ScoringWeights`、`ScoreStatus`（`match | partial | mismatch | missing`）、`ScoreComponent`（含 `weightedScore`）、`RecommendationReason`、`PriorityMatch` / `UsageMatch`、`ScoredProduct`、`RecommendationOutcome`。
 - `settings.ts`：`AppSettings = { reduceMotion: boolean; largeText: boolean }` 与 `DEFAULT_SETTINGS`。

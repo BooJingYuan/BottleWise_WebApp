@@ -8,7 +8,7 @@ BottleWise 的推荐引擎位于 `src/features/recommendation/engine.ts`，是**
 
 - `answers: QuestionnaireAnswers`
   - `budget: BudgetBand | null`（`under-20 | 20-30 | 30-50 | above-50`）
-  - `design: DesignPreference | null`（`classic | pastel | sport | travel`）
+  - `design: DesignPreference | null`（`classic | sport | pastel | modern`）
   - `usage: Usage[]`（`daily | sports | temperature | work | outdoor`，至少 1 项）
   - `priorities: Priority[]`（`heat | cold | leak | capacity | material | appearance | durability`，至少 1 项）
 - `catalogue: Product[]`（当前为 `src/data/products.ts` 的 4 款示例产品）
@@ -103,9 +103,9 @@ BottleWise 的推荐引擎位于 `src/features/recommendation/engine.ts`，是**
 | 设计偏好 | tyeso-600 | tyeso-750 | tyeso-sport | tyeso-pastel |
 | --- | --- | --- | --- | --- |
 | classic | 10 | 6 | 4 | 6 |
-| pastel | 5 | 3 | 5 | 10 |
 | sport | 4 | 7 | 10 | 3 |
-| travel | 4 | 10 | 7 | 3 |
+| pastel | 5 | 3 | 5 | 10 |
+| modern | 4 | 10 | 7 | 3 |
 
 ## 4. 状态、缺失值与兜底
 
@@ -142,7 +142,7 @@ BottleWise 的推荐引擎位于 `src/features/recommendation/engine.ts`，是**
 | id | 短名 | 示意价格 | 预算带 | 容量 | 设计族 | heat | cold | leak | capacity | material | appearance | durability |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `tyeso-600` | TYESO 600 ml | Around RM30（30） | 20-30 | 600 ml | classic | 8 | 7 | 8 | 6 | 8 | 8 | 8 |
-| `tyeso-750` | TYESO 750 ml | Around RM35（35） | 30-50 | 750 ml | travel | 8 | 9 | 7 | 10 | 8 | 6 | 9 |
+| `tyeso-750` | TYESO 750 ml | Around RM35（35） | 30-50 | 750 ml | modern | 8 | 9 | 7 | 10 | 8 | 6 | 9 |
 | `tyeso-sport` | TYESO Sport Lid | Around RM32（32） | 30-50 | 750 ml | sport | 7 | 8 | 9 | 8 | 7 | 7 | 10 |
 | `tyeso-pastel` | TYESO Pastel | Around RM34（34） | 30-50 | 600 ml | pastel | 7 | 6 | 7 | 5 | 9 | 10 | **null** |
 
@@ -163,29 +163,29 @@ BottleWise 的推荐引擎位于 `src/features/recommendation/engine.ts`，是**
 
 | # | 预算 | 设计 | 使用场景 | 优先因素 | 第一名 | 分数 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 30-50 | travel | outdoor | capacity, cold | tyeso-750 | 98.3 |
+| 1 | 30-50 | modern | outdoor | capacity, cold | tyeso-750 | 98.3 |
 | 2 | 20-30 | classic | daily, work | leak, material | tyeso-600 | 90.5 |
 | 3 | 30-50 | sport | sports | durability, leak | tyeso-sport | 98.3 |
 | 4 | 30-50 | pastel | daily, work | appearance, material | tyeso-pastel | 94.6 |
 | 5 | under-20 | classic | daily, work | material, leak | tyeso-600 | 79.3 |
-| 6 | above-50 | travel | outdoor | capacity, cold | tyeso-750 | 90.8 |
+| 6 | above-50 | modern | outdoor | capacity, cold | tyeso-750 | 90.8 |
 | 7 | 30-50 | classic | temperature | heat, cold | tyeso-600 | 86.3 |
 | 8 | 30-50 | classic | sports, outdoor | durability, leak | tyeso-sport | 91.1 |
 | 9 | 30-50 | classic | sports, outdoor | durability, capacity | tyeso-750 | 91.8 |
 | 10 | 30-50 | pastel | daily, work | durability | tyeso-600 | 85.5 |
-| 11 | under-20 | travel | sports | durability | tyeso-sport | 83.5 |
+| 11 | under-20 | modern | sports | durability | tyeso-sport | 83.5 |
 | 12 | 30-50 | classic | 全部 5 项 | 全部 7 项 | tyeso-600 | 85.5 |
 
 > 表中分数由引擎按 §2 的舍入规则计算（例如 #2 中 RM30 产品在 RM20–RM30 预算内得 30.0，而 RM32/RM34/RM35 的产品分别按超预算比例得 27.0 / 25.5 / 24.4）。`engine.test.ts` 直接断言了 #1 的 98.3 与完整分项及备选顺序、#5 的 79.3、#7 的 86.3、#8 的 91.1、#9 的 91.8、#10 的 85.5，以及仅改变设计偏好时 600（86.3）与 750（89.8）的切换。其余分数已通过临时校验按相同规则核对。
 
-### 7.1 完整算例：30-50 / travel / outdoor / capacity + cold → TYESO 750 ml，98.3/100
+### 7.1 完整算例：30-50 / modern / outdoor / capacity + cold → TYESO 750 ml，98.3/100
 
 | 维度 | 计算 | raw | 加权分（1 位小数） |
 | --- | --- | --- | --- |
 | 预算 30% | RM35 在 RM30–RM50 内 → 满分 | 1.0 | 30.0 |
 | 使用场景 25% | outdoor = 10/10 | 1.0 | 25.0 |
 | 优先因素 35% | (capacity 10 + cold 9) / 2 = 9.5/10 → 0.95 | 0.95 | 0.95 × 35 = 33.25 → **33.3** |
-| 设计 10% | travel 设计族对 travel 偏好 = 10/10 | 1.0 | 10.0 |
+| 设计 10% | TYESO 750（modern 设计族）对 modern 偏好 = 10/10 | 1.0 | 10.0 |
 | **总分** | 30.0 + 25.0 + 33.3 + 10.0 | | **98.3** |
 
 同一组答案下的其余产品：TYESO Sport Lid **87.5**（−10.8）、TYESO 600 ml **71.8**（−26.5）、TYESO Pastel **64.8**（−33.5）。这些数值在 Result 页 Part 3 与测试中被断言。

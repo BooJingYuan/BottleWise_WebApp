@@ -42,9 +42,9 @@ export const BUDGET_VALUES: BudgetBand[] = [
 ];
 export const DESIGN_VALUES: DesignPreference[] = [
   'classic',
-  'pastel',
   'sport',
-  'travel',
+  'pastel',
+  'modern',
 ];
 export const USAGE_VALUES: Usage[] = [
   'daily',

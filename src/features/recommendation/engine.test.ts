@@ -29,7 +29,7 @@ const PRIORITY_KEYS: Priority[] = [
   'durability',
 ];
 const USAGE_KEYS: Usage[] = ['daily', 'sports', 'temperature', 'work', 'outdoor'];
-const DESIGN_KEYS: DesignPreference[] = ['classic', 'pastel', 'sport', 'travel'];
+const DESIGN_KEYS: DesignPreference[] = ['classic', 'sport', 'pastel', 'modern'];
 
 function buildPriorityMap(score: number | null): Record<Priority, PriorityAssessment> {
   return Object.fromEntries(
@@ -135,10 +135,10 @@ describe('generateRecommendations across answer combinations', () => {
     expectedTop: string;
   }> = [
     {
-      name: 'travel design + outdoor capacity/cold picks the 750 ml',
+      name: 'modern design + outdoor capacity/cold picks the 750 ml',
       answers: answers({
         budget: '30-50',
-        design: 'travel',
+        design: 'modern',
         usage: ['outdoor'],
         priorities: ['capacity', 'cold'],
       }),
@@ -185,10 +185,10 @@ describe('generateRecommendations across answer combinations', () => {
       expectedTop: 'tyeso-600',
     },
     {
-      name: 'above RM50 with travel and capacity picks the 750 ml',
+      name: 'above RM50 with modern design and capacity picks the 750 ml',
       answers: answers({
         budget: 'above-50',
-        design: 'travel',
+        design: 'modern',
         usage: ['outdoor'],
         priorities: ['capacity', 'cold'],
       }),
@@ -228,7 +228,7 @@ describe('generateRecommendations across answer combinations', () => {
       name: 'tight budget + sports + durability still picks the sport lid',
       answers: answers({
         budget: 'under-20',
-        design: 'travel',
+        design: 'modern',
         usage: ['sports'],
         priorities: ['durability'],
       }),
@@ -275,11 +275,11 @@ describe('generateRecommendations across answer combinations', () => {
     outcome.all.forEach((entry, index) => expect(entry.rank).toBe(index + 1));
   });
 
-  it('returns 98.3 for the 750 ml travel configuration and ranks the rest predictably', () => {
+  it('returns 98.3 for the 750 ml modern configuration and ranks the rest predictably', () => {
     const outcome = topFor(
       answers({
         budget: '30-50',
-        design: 'travel',
+        design: 'modern',
         usage: ['outdoor'],
         priorities: ['capacity', 'cold'],
       }),
@@ -315,7 +315,7 @@ describe('answer-dependent changes', () => {
     const travel = topFor(
       answers({
         budget: '30-50',
-        design: 'travel',
+        design: 'modern',
         usage: ['temperature'],
         priorities: ['heat', 'cold'],
       }),
@@ -366,7 +366,7 @@ describe('answer-dependent changes', () => {
     const first = topFor(
       answers({
         budget: '30-50',
-        design: 'travel',
+        design: 'modern',
         usage: ['outdoor'],
         priorities: ['capacity', 'cold'],
       }),
@@ -414,7 +414,7 @@ describe('answer-dependent changes', () => {
     const highBudget = topFor(
       answers({
         budget: 'above-50',
-        design: 'travel',
+        design: 'modern',
         usage: ['outdoor'],
         priorities: ['capacity', 'cold'],
       }),
@@ -505,7 +505,7 @@ describe('missing data and fallback handling', () => {
       product('tyeso-750'),
       answers({
         budget: '30-50',
-        design: 'travel',
+        design: 'modern',
         usage: ['outdoor'],
         priorities: ['durability'],
       }),
@@ -617,7 +617,7 @@ describe('input validation and helpers', () => {
       ),
     ).toEqual({
       budget: 'RM20–RM30',
-      design: 'Pastel lifestyle finish',
+      design: 'Pastel',
       usage: ['Daily use', 'Sports'],
       priorities: ['Leak-proof design', 'Capacity'],
     });

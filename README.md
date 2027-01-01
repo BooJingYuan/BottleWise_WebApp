@@ -63,7 +63,7 @@ npm.cmd run test:run    # vitest run（68 个测试）
 | id | 名称 | 类别 / 设计族 | 示意价格 | 容量示意 | 特点 |
 | --- | --- | --- | --- | --- | --- |
 | `tyeso-600` | TYESO Stainless Steel Insulated Bottle | everyday / classic | Around RM30 | 600 ml | 经典日常款，2 张图片 |
-| `tyeso-750` | TYESO 750 ml Insulated Bottle | travel / travel | Around RM35 | 750 ml | 大容量旅行/户外款 |
+| `tyeso-750` | TYESO 750 ml Insulated Bottle | travel / modern | Around RM35 | 750 ml | 大容量旅行/户外款（Modern 设计族） |
 | `tyeso-sport` | TYESO Sport Lid Insulated Bottle | sport / sport | Around RM32 | 750 ml | 运动盖与提环、运动场景 |
 | `tyeso-pastel` | TYESO Pastel Insulated Bottle | lifestyle / pastel | Around RM34 | 600 ml | 柔和配色；**durability 数据缺失（null）** |
 
