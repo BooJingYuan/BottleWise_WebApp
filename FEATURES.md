@@ -78,7 +78,7 @@
 - **0 款**：空状态 + 快速添加卡片网格（`.quick-add-card`）+ 前往 Explore。
 - **1 款**：展示已选 1 款 + 提示 “One more bottle needed”，可从下拉选择第 2 款或使用快速添加卡片。
 - **≥2 款**：对比表格（11 行）：Price、Capacity、Material、Heat retention、Cold retention、Leak-proof design、Durability、Usage suitability、Insulation、Lid、Design family；同时列出示意价格、验证/缺失说明。
-- 缺失值：明确显示 `Not provided` 徽标（如 pastel 的 Durability），不伪装成满分。
+- 缺失值：明确显示 `Not specified` 徽标（如 pastel 的 Durability），不伪装成满分。
 - 已保存问卷答案时，在对应产品列显示 `Your match` 徽标。
 - 控制区：已选 chips（`Remove <full name> from comparison`）、添加下拉（3 款已满时禁用并提示 “Three selected — remove one first”）、`Clear all` 带确认。
 - 持久化：对比列表保存在 `bottlewise.compare.v1`，刷新后恢复。

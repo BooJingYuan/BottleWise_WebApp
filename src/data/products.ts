@@ -19,7 +19,7 @@ import type {
  * Product images are reused from the existing BottleWise / TYESO asset set.
  */
 export const PRODUCT_DATA_NOTICE =
-  'Illustrative starter data — prices, specifications and performance scores are unverified estimates. Confirm details with the seller before buying.';
+  'Demo product information for academic project purposes. Illustrative starter data — prices, specifications and performance scores are unverified estimates. Confirm details with the seller before buying.';
 
 export const PRODUCT_VERIFICATION: ProductVerification = {
   price: 'illustrative',

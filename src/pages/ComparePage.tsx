@@ -26,7 +26,7 @@ import type { Priority, Product } from '../types/product';
 function formatPriority(product: Product, priority: Priority): ReactNode {
   const assessment = product.priorities[priority];
   if (assessment.score === null) {
-    return <span className="compare-missing">Not provided</span>;
+    return <span className="compare-missing">Not specified</span>;
   }
   return (
     <>
@@ -45,7 +45,7 @@ function formatUsageSuitability(product: Product): ReactNode {
   );
 
   if (entries.length === 0) {
-    return <span className="compare-missing">Not provided</span>;
+    return <span className="compare-missing">Not specified</span>;
   }
 
   const top = entries.sort((a, b) => b.score - a.score).slice(0, 2);
@@ -378,7 +378,7 @@ export function ComparePage() {
                 <p>
                   {recommendedId &&
                   compareProducts.some((product) => product.id === recommendedId)
-                    ? 'Compare the illustrative scores and missing-data notes above before choosing. A dash or “Not provided” means the starter dataset has no estimate for that attribute.'
+                    ? 'Compare the illustrative scores and missing-data notes above before choosing. A dash or “Not specified” means the demo dataset has no estimate for that attribute.'
                     : 'Complete the four-question fit check and BottleWise will mark its top match in this table.'}
                 </p>
                 <div className="button-row">
@@ -401,7 +401,7 @@ export function ComparePage() {
 
             <Notice tone="warning" title="Illustrative comparison">
               {PRODUCT_DATA_NOTICE} Scores are 0–10 estimates used only by the
-              rule-based recommender. “Not provided” marks attributes without
+              rule-based recommender. “Not specified” marks attributes without
               starter data.
             </Notice>
           </>
